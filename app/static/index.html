@@ -320,43 +320,74 @@
     .tl-dvr-btn svg { width: 13px; height: 13px; }
     @media (hover: hover) { .tl-dvr-btn:hover { background: var(--fill-2); color: var(--text); } }
     /* 7-дневный архив и реплей логов движения */
-    .dvr-wrap { display: grid; gap: 14px; }
-    .dvr-days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    /* Архив 7 дней — сначала для телефона: ничего не шире экрана, крупные цели касания */
+    .dvr-wrap, #dvrBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+    .dvr-days { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scroll-snap-type: x proximity; scroll-padding: 0 16px; scrollbar-width: none; }
     .dvr-days::-webkit-scrollbar { display: none; }
-    .dvr-day-btn { flex: none; display: grid; gap: 1px; text-align: left; padding: 8px 12px; border-radius: 12px; background: var(--raise-2); color: var(--muted); font-size: 12px; transition: background 0.15s, color 0.15s; border: 1px solid transparent; }
-    .dvr-day-btn b { font-size: 13.5px; color: var(--text); font-weight: 650; white-space: nowrap; }
+    .dvr-day-btn { flex: none; scroll-snap-align: start; display: grid; gap: 2px; min-width: 92px; text-align: left; padding: 9px 13px; border-radius: 14px; background: var(--raise-2); color: var(--muted); font-size: 12px; transition: background 0.15s, color 0.15s; border: 1px solid transparent; }
+    .dvr-day-btn b { font-size: 14px; color: var(--text); font-weight: 650; white-space: nowrap; }
     .dvr-day-btn[aria-pressed="true"] { background: var(--calm-soft); border-color: rgba(91, 224, 161, 0.35); color: var(--calm); }
     .dvr-day-btn[aria-pressed="true"] b { color: var(--calm); }
-    .dvr-store-bar { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; }
-    .dvr-player-card { border-radius: 16px; overflow: hidden; background: var(--raise-2); border: 1px solid var(--line); display: grid; }
-    .dvr-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .dvr-store-bar { font-size: 12px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 2px 10px; }
+    .dvr-store-bar b { color: var(--muted); font-weight: 650; }
+    .dvr-player-card { border-radius: 18px; overflow: hidden; background: var(--raise-2); border: 1px solid var(--line); display: grid; scroll-margin-top: 8px; }
+    .dvr-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .dvr-stage video, .dvr-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .dvr-stage video { object-fit: contain; }
     .dvr-stage canvas { pointer-events: none; z-index: 2; }
     .dvr-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--muted); font-size: 13.5px; z-index: 1; background: rgba(11, 12, 15, 0.72); }
-    .dvr-badge { position: absolute; left: 10px; top: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(8px); font-size: 12px; font-weight: 650; color: #fff; }
-    .dvr-info { padding: 10px 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+    .dvr-badge { position: absolute; left: 10px; top: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 12.5px; font-weight: 650; color: #fff; }
+    /* Значок паузы по центру кадра — видно, что запись стоит */
+    .dvr-paused { position: absolute; left: 50%; top: 50%; z-index: 3; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; opacity: 0; transform: scale(0.8); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+    .dvr-paused svg { width: 24px; height: 24px; margin-left: 3px; }
+    .dvr-stage.paused .dvr-paused { opacity: 1; transform: none; }
+    .dvr-info { padding: 9px 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: center; justify-content: space-between; font-size: 12.5px; line-height: 1.35; color: var(--muted); min-height: 38px; }
     .dvr-info b { color: var(--text); }
-    .dvr-ctrl { padding: 8px 10px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px solid var(--line); }
-    .dvr-ctrl .btn.sm { min-height: 32px; padding: 0 10px; font-size: 12.5px; }
-    .dvr-ctrl .dvr-flag-btn { margin-left: auto; background: var(--warn-soft); color: var(--warn); }
-    .dvr-daybar { position: relative; padding: 10px 12px; border-radius: 14px; background: var(--raise-2); display: grid; gap: 6px; touch-action: none; user-select: none; -webkit-user-select: none; }
-    .dvr-motion-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; height: 28px; gap: 1px; }
-    .dvr-motion-bars i { display: block; background: rgba(126, 168, 255, 0.45); border-radius: 2px 2px 0 0; min-height: 2px; }
+    .dvr-ctrl { padding: 10px 10px 12px; display: grid; gap: 10px; border-top: 1px solid var(--line); }
+    .dvr-transport { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1fr 1fr; gap: 6px; align-items: center; }
+    .dvr-tb { height: 44px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 14px; font-weight: 650; display: inline-flex; align-items: center; justify-content: center; gap: 2px; transition: background 0.15s, transform 0.1s; }
+    .dvr-tb:active { transform: scale(0.96); }
+    .dvr-tb small { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .dvr-tb.play { height: 48px; border-radius: 999px; background: var(--text); color: var(--bg); }
+    .dvr-tb.play svg { width: 22px; height: 22px; stroke-width: 2.6; }
+    .dvr-tb.play svg.fill { fill: currentColor; stroke-width: 1.2; margin-left: 2px; }
+    @media (hover: hover) { .dvr-tb:hover { background: var(--fill-2); } .dvr-tb.play:hover { background: #fff; } }
+    .dvr-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dvr-opt { height: 34px; padding: 0 12px; border-radius: 999px; background: var(--fill); color: var(--muted); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s, color 0.15s; }
+    .dvr-opt svg { width: 15px; height: 15px; }
+    .dvr-opt[aria-pressed="true"] { background: var(--calm-soft); color: var(--calm); }
+    .dvr-opts .dvr-flag-btn { margin-left: auto; background: var(--warn-soft); color: var(--warn); }
+    @media (hover: hover) { .dvr-opt:hover { background: var(--fill-2); color: var(--text); } }
+    .dvr-daybar { position: relative; padding: 12px 12px 8px; border-radius: 16px; background: var(--raise-2); display: grid; gap: 6px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    .dvr-daybar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .dvr-daybar-head b { color: var(--text); font-size: 13.5px; }
+    .dvr-motion-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; height: 30px; gap: 0; }
+    .dvr-motion-bars i { display: block; background: rgba(126, 168, 255, 0.45); border-radius: 1px 1px 0 0; min-height: 2px; }
     .dvr-motion-bars i.hot { background: var(--warn); }
     .dvr-motion-bars i.phantom { background: #F06292; }
-    .dvr-ribbon { position: relative; height: 28px; border-radius: 8px; background: #171A20; overflow: hidden; cursor: pointer; }
+    .dvr-ribbon { position: relative; height: 30px; border-radius: 8px; background: #171A20; overflow: hidden; }
     .dvr-ribbon i { position: absolute; top: 0; bottom: 0; min-width: 2px; }
     .dvr-ribbon i.t-calm { background: #1A3A2E; } .dvr-ribbon i.t-caregiver { background: #2A4C8C; } .dvr-ribbon i.t-warn { background: #F5B23A; } .dvr-ribbon i.t-alarm { background: var(--alarm-strong); } .dvr-ribbon i.t-paused { background: #2D323C; }
-    .dvr-hd-line { position: relative; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .dvr-hd-line { position: relative; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
     .dvr-hd-line i { position: absolute; top: 0; bottom: 0; background: var(--calm); opacity: 0.75; min-width: 2px; }
-    .dvr-cur { position: absolute; top: 8px; bottom: 26px; width: 2px; background: #fff; pointer-events: none; z-index: 3; }
+    .dvr-cur { position: absolute; top: 0; height: 0; width: 2px; margin-left: -1px; background: #fff; border-radius: 1px; pointer-events: none; z-index: 3; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+    .dvr-cur::before { content: ""; position: absolute; left: -5px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
+    .dvr-cur time { position: absolute; top: -27px; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 6px; background: #fff; color: #0B0D11; font-size: 11px; font-weight: 700; white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
+    .dvr-daybar.drag .dvr-cur time { opacity: 1; }
     .dvr-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
-    .dvr-episodes { display: grid; gap: 4px; max-height: 240px; overflow-y: auto; }
-    .dvr-ep { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--raise-2); text-align: left; font-size: 13px; transition: background 0.15s; }
+    .dvr-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--faint); }
+    .dvr-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dvr-legend i { width: 9px; height: 9px; border-radius: 3px; }
+    .dvr-episodes { display: grid; gap: 4px; }
+    .dvr-ep { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px 8px 12px; border-radius: 12px; background: var(--raise-2); text-align: left; font-size: 13.5px; transition: background 0.15s; }
     @media (hover: hover) { .dvr-ep:hover { background: var(--fill); } }
+    .dvr-ep.on { background: var(--fill-2); }
+    .dvr-ep i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: rgba(126, 168, 255, 0.8); }
+    .dvr-ep i.warn { background: var(--warn); } .dvr-ep i.alarm { background: var(--alarm); } .dvr-ep i.flag { background: #F06292; }
     .dvr-ep time { font-weight: 700; color: var(--text); flex: none; }
     .dvr-ep span { flex: 1; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dvr-ep svg { flex: none; width: 16px; height: 16px; color: var(--faint); }
+    .dvr-more { justify-self: start; }
     .vp-btn svg { width: 17px; height: 17px; }
     #btnOverlay[aria-pressed="false"] { opacity: 0.5; }
     @media (hover: hover) and (pointer: fine) {
@@ -514,7 +545,7 @@
     .tab svg { width: 17px; height: 17px; }
     @media (hover: hover) { .tab:hover { color: var(--text); } }
     .tab[aria-selected="true"] { color: var(--bg); background: var(--text); }
-    .sheet-body { flex: 1; overflow-y: auto; padding: 18px 16px calc(28px + var(--safe-b)); display: grid; gap: 26px; align-content: start; -webkit-overflow-scrolling: touch; }
+    .sheet-body { flex: 1; overflow-y: auto; padding: 18px 16px calc(28px + var(--safe-b)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-content: start; -webkit-overflow-scrolling: touch; }
     @media (min-width: 760px) { .sheet-body, .tabs { padding-left: 20px; padding-right: 20px; } }
     .group h3 { margin: 0 0 4px; font-size: 16px; font-weight: 650; }
     .group > p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
@@ -2981,7 +3012,7 @@
     days: [], storage: null, date: "", dayData: null,
     seg: null, segStartTs: 0, targetTs: 0, currentTs: 0,
     frames: [], loadedStart: 0, loadedEnd: 0,
-    showSkel: true, speed: 1, tierPref: "auto", loading: false, raf: 0,
+    showSkel: true, speed: 1, tierPref: "auto", loading: false, raf: 0, epAll: false,
   };
   const DVR_SPEEDS = [1, 2, 4, 0.5];
   function stopDvrPlayer() {
@@ -3019,6 +3050,7 @@
     } catch (_) { toast("Не удалось загрузить список дней архива", "error"); }
   }
   async function selectDvrDay(dateStr, autoOpenLatest) {
+    if (dvr.date !== dateStr) dvr.epAll = false;
     dvr.date = dateStr;
     renderDvrContent();
     try {
@@ -3116,6 +3148,7 @@
       syncDvrDayCursor();
       drawDvrOverlay();
     };
+    v.onplay = v.onpause = syncDvrPlayBtn;
     v.onended = () => {
       if (dvr.seg && dvr.seg.end_ts) {
         const nextTs = dvr.seg.end_ts + 0.5;
@@ -3124,13 +3157,27 @@
     };
     v.src = withAuth(seg.url);
     const tierBtn = $("dvrTierBtn");
-    if (tierBtn) tierBtn.textContent = seg.tier === "hi" ? "HD · 1080p" : "360p";
+    if (tierBtn) tierBtn.textContent = seg.tier === "hi" ? "HD" : "360p";
   }
   function toggleDvrPlay() {
     const v = $("dvrVideo"); if (!v || v.hidden) return;
     if (v.paused) v.play().catch(() => {}); else v.pause();
-    const b = $("dvrPlayBtn");
-    if (b) b.innerHTML = ico(v.paused ? "i-play" : "i-pause") + (v.paused ? "Играть" : "Пауза");
+    syncDvrPlayBtn();
+  }
+  /** Кнопка и значок на кадре показывают, идёт запись или стоит — в том числе после перемотки и конца отрезка */
+  function syncDvrPlayBtn() {
+    const v = $("dvrVideo"), b = $("dvrPlayBtn"), stage = $("dvrStage");
+    const paused = !v || v.hidden || v.paused;
+    if (b) { b.innerHTML = paused ? `<svg class="ico fill"><use href="#i-play"/></svg>` : ico("i-pause"); b.setAttribute("aria-label", paused ? "Смотреть" : "Пауза"); }
+    if (stage) stage.classList.toggle("paused", Boolean(v && !v.hidden && v.paused));
+  }
+  /** Переход к эпизоду: запись открывается, плеер подъезжает в поле зрения */
+  function dvrJump(ts, el) {
+    document.querySelectorAll(".dvr-ep.on").forEach((x) => x.classList.remove("on"));
+    if (el) el.classList.add("on");
+    openDvrAt(ts);
+    const card = document.querySelector(".dvr-player-card");
+    if (card) { const r = card.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.35) card.scrollIntoView({ block: "start", behavior: "smooth" }); }
   }
   function stepDvr(dt) {
     const cur = dvr.currentTs || dvr.targetTs;
@@ -3151,6 +3198,7 @@
     dvr.speed = DVR_SPEEDS[i];
     const v = $("dvrVideo"); if (v) v.playbackRate = dvr.speed;
     const b = $("dvrSpdBtn"); if (b) b.textContent = String(dvr.speed).replace(".", ",") + "×";
+    if (b) b.setAttribute("aria-pressed", String(dvr.speed !== 1));
   }
   function toggleDvrTier() {
     const next = dvr.tierPref === "low" ? "auto" : "low";
@@ -3162,7 +3210,11 @@
     if (!cur || !dd || !dvr.currentTs) return;
     const span = Math.max(60, 86400);
     const f = Math.max(0, Math.min(1, (dvr.currentTs - dd.start_ts) / span));
-    cur.style.left = (f * 100).toFixed(2) + "%";
+    cur.style.left = `calc(12px + (100% - 24px) * ${f.toFixed(4)})`;
+    // Бегунок — от столбиков движения до полосы HD
+    const top = cur.parentElement.querySelector(".dvr-motion-bars"), low = cur.parentElement.querySelector(".dvr-hd-line");
+    if (top && low) { cur.style.top = top.offsetTop + "px"; cur.style.height = (low.offsetTop + low.offsetHeight - top.offsetTop) + "px"; }
+    const t = cur.firstElementChild; if (t) t.textContent = clockFull(dvr.currentTs).slice(0, 5);
   }
   function drawDvrOverlay() {
     const cv = $("dvrCanvas"), stage = $("dvrStage"), info = $("dvrFrameInfo"), badge = $("dvrTimeBadge"), v = $("dvrVideo");
@@ -3289,14 +3341,14 @@
     bar._bound = true;
     const tsAt = (e) => {
       const dd = dvr.dayData; if (!dd) return null;
-      const r = bar.getBoundingClientRect();
+      const r = bar.querySelector(".dvr-ribbon").getBoundingClientRect();
       const f = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
       return dd.start_ts + f * 86400;
     };
     bar.addEventListener("pointerdown", (e) => {
       const t = tsAt(e); if (t == null) return;
       dvr.currentTs = t; syncDvrDayCursor();
-      bar._drag = true; bar.setPointerCapture(e.pointerId);
+      bar._drag = true; bar.classList.add("drag"); bar.setPointerCapture(e.pointerId);
     });
     bar.addEventListener("pointermove", (e) => {
       if (!bar._drag) return;
@@ -3305,11 +3357,11 @@
     });
     const done = (e) => {
       if (!bar._drag) return;
-      bar._drag = false;
+      bar._drag = false; bar.classList.remove("drag");
       const t = tsAt(e); if (t != null) openDvrAt(t);
     };
     bar.addEventListener("pointerup", done);
-    bar.addEventListener("pointercancel", () => { bar._drag = false; });
+    bar.addEventListener("pointercancel", () => { bar._drag = false; bar.classList.remove("drag"); });
   }
   function renderDvrContent() {
     const host = $("dvrBody"); if (!host) return;
@@ -3317,33 +3369,39 @@
     const daysHtml = dvr.days.length
       ? dvr.days.map((d) => {
           const hrs = (d.covered_sec / 3600).toFixed(1).replace(".", ",");
-          const sub = (d.low_count + d.hi_count) ? `${hrs} ч` + (d.hi_count ? ` · ${d.hi_count} HD` : "") : (d.has_motion ? "только логи" : "нет");
+          const sub = (d.low_count + d.hi_count) ? `${hrs} ч` + (d.hi_count ? ` · HD` : "") : (d.has_motion ? "только логи" : "нет записи");
           return `<button class="dvr-day-btn" aria-pressed="${d.date === dvr.date}" onclick="selectDvrDay('${esc(d.date)}', true)"><b>${esc(dvrShortDate(d.date))}</b><span>${esc(sub)}</span></button>`;
         }).join("")
       : `<span class="muted small">Дней пока нет</span>`;
+    const gb = (x, n) => Number(x || 0).toFixed(n).replace(".", ",");
     const storeLine = st
-      ? `<span>Записано <b>${Number(st.used_gb || 0).toFixed(2).replace(".", ",")} ГБ</b> (логи ${Number(st.motion_log_mb || 0).toFixed(1)} МБ) · свободно <b>${Number(st.disk_free_gb || 0).toFixed(1).replace(".", ",")} ГБ</b> · до ${Math.round(st.retention_days || 7)} дн</span>`
+      ? `<span>Записано <b>${gb(st.used_gb, 1)} ГБ</b></span><span>свободно <b>${gb(st.disk_free_gb, 1)} ГБ</b></span><span>храним ${Math.round(st.retention_days || 7)} дн</span>`
       : "";
 
-    let playerCard = $("dvrStage") ? null : `
+    const playerCard = $("dvrStage") ? null : `
       <div class="dvr-player-card">
-        <div class="dvr-stage" id="dvrStage">
+        <div class="dvr-stage paused" id="dvrStage" onclick="toggleDvrPlay()">
           <video id="dvrVideo" playsinline muted preload="auto" hidden></video>
           <canvas id="dvrCanvas"></canvas>
-          <div class="dvr-empty" id="dvrEmpty">Выберите момент на шкале дня или эпизод ниже</div>
+          <div class="dvr-empty" id="dvrEmpty">Выберите время на шкале дня или эпизод ниже</div>
           <span class="dvr-badge num" id="dvrTimeBadge">--:--</span>
+          <span class="dvr-paused"><svg class="ico fill" style="fill:currentColor"><use href="#i-play"/></svg></span>
         </div>
-        <div class="dvr-info" id="dvrFrameInfo"><span class="muted">Выберите время на 24-часовой шкале</span></div>
+        <div class="dvr-info" id="dvrFrameInfo"><span class="muted">Выберите время на шкале дня</span></div>
         <div class="dvr-ctrl">
-          <button class="btn sm" onclick="stepDvr(-15)">−15 с</button>
-          <button class="btn sm" onclick="stepDvr(-5)">−5 с</button>
-          <button class="btn sm" id="dvrPlayBtn" onclick="toggleDvrPlay()">${ico("i-pause")}Пауза</button>
-          <button class="btn sm" onclick="stepDvr(5)">+5 с</button>
-          <button class="btn sm" onclick="stepDvr(15)">+15 с</button>
-          <button class="btn sm" id="dvrSkelBtn" aria-pressed="${dvr.showSkel}" onclick="toggleDvrSkel()">Скелеты</button>
-          <button class="btn sm num" id="dvrSpdBtn" onclick="cycleDvrSpeed()">${String(dvr.speed).replace(".", ",")}×</button>
-          <button class="btn sm num" id="dvrTierBtn" onclick="toggleDvrTier()">HD / 360p</button>
-          <button class="btn sm dvr-flag-btn" onclick="flagDvrMenu(this)">${ico("i-alert")}Ошибка / фантом</button>
+          <div class="dvr-transport">
+            <button class="dvr-tb num" onclick="stepDvr(-15)" aria-label="Назад на 15 секунд">−15<small>с</small></button>
+            <button class="dvr-tb num" onclick="stepDvr(-5)" aria-label="Назад на 5 секунд">−5<small>с</small></button>
+            <button class="dvr-tb play" id="dvrPlayBtn" onclick="toggleDvrPlay()" aria-label="Смотреть"><svg class="ico fill"><use href="#i-play"/></svg></button>
+            <button class="dvr-tb num" onclick="stepDvr(5)" aria-label="Вперёд на 5 секунд">+5<small>с</small></button>
+            <button class="dvr-tb num" onclick="stepDvr(15)" aria-label="Вперёд на 15 секунд">+15<small>с</small></button>
+          </div>
+          <div class="dvr-opts">
+            <button class="dvr-opt" id="dvrSkelBtn" aria-pressed="${dvr.showSkel}" onclick="toggleDvrSkel()" title="Рамки и скелеты людей поверх видео">Разметка</button>
+            <button class="dvr-opt num" id="dvrSpdBtn" aria-pressed="${dvr.speed !== 1}" onclick="cycleDvrSpeed()" title="Скорость">${String(dvr.speed).replace(".", ",")}×</button>
+            <button class="dvr-opt num" id="dvrTierBtn" onclick="toggleDvrTier()" title="Качество: HD или 360p">HD</button>
+            <button class="dvr-opt dvr-flag-btn" onclick="flagDvrMenu(this)">${ico("i-alert")}Ошибка</button>
+          </div>
         </div>
       </div>`;
 
@@ -3354,12 +3412,15 @@
       const segs = dd.segments || [];
       const buckets = dd.motion_buckets || [];
       const bMap = new Map(buckets.map((b) => [Math.floor((b.start_ts - daySt) / 300), b]));
+      // На телефоне 288 пятиминуток не различить — по 15 минут
+      const step = innerWidth < 600 ? 3 : 1;
       let bars = "";
-      for (let i = 0; i < 288; i++) {
-        const b = bMap.get(i);
-        const hPct = b ? Math.max(8, Math.min(100, Math.round((b.max_opt || 0) * 1800))) : 4;
-        const cls = b && b.ign_hits > 0 ? "phantom" : (b && (b.alert_states > 0 || b.max_opt >= 0.015) ? "hot" : "");
-        bars += `<i class="${cls}" style="height:${b ? hPct : 3}%${b ? "" : ";opacity:.15"}"></i>`;
+      for (let i = 0; i < 288; i += step) {
+        let opt = 0, ign = 0, alert = 0, any = false;
+        for (let j = i; j < i + step; j++) { const b = bMap.get(j); if (b) { any = true; opt = Math.max(opt, b.max_opt || 0); ign += b.ign_hits || 0; alert += b.alert_states || 0; } }
+        const hPct = any ? Math.max(8, Math.min(100, Math.round(opt * 1800))) : 3;
+        const cls = ign > 0 ? "phantom" : (alert > 0 || opt >= 0.015 ? "hot" : "");
+        bars += `<i class="${cls}" style="height:${hPct}%${any ? "" : ";opacity:.15"}"></i>`;
       }
       const spans = (dd.timeline && dd.timeline.spans) || [];
       const rib = spans.map((sp) => {
@@ -3373,44 +3434,49 @@
         return `<i style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`;
       }).join("");
 
-      // Список интересных эпизодов за день (тревоги + отметки + всплески движения/фантомов)
+      // Интересные эпизоды за день: тревоги, отметки, всплески движения и отсеянные фантомы
       const episodes = [];
-      for (const f of dd.flags || []) episodes.push({ ts: f.event_ts || f.reported_ts, title: "Отметка: " + (f.title || f.kind), tone: "warn" });
-      for (const c of dd.clips || []) episodes.push({ ts: c.ts, title: (c.title || c.state) + (c.false_alarm ? " (ложная)" : ""), tone: c.state === "fallen" ? "alarm" : "warn" });
+      for (const f of dd.flags || []) episodes.push({ ts: f.event_ts || f.reported_ts, title: "Отметка: " + (f.title || f.kind), tone: "flag" });
+      for (const c of dd.clips || []) episodes.push({ ts: c.ts, title: (c.title || c.state) + (c.false_alarm ? " (ложная)" : ""), tone: c.state === "fallen" && !c.false_alarm ? "alarm" : "warn" });
       for (const b of buckets) {
         if (b.ign_hits > 0 || b.alert_states > 0 || b.max_opt >= 0.018) {
           const prev = episodes.find((e) => Math.abs(e.ts - b.start_ts) < 320);
-          if (!prev) {
-            const note = b.ign_hits > 0 ? `Отсеяно фантомов: ${b.ign_hits}` : `Активное движение (макс ${b.max_opt.toFixed(2)})`;
-            episodes.push({ ts: b.start_ts, title: note, tone: "care" });
-          }
+          if (!prev) episodes.push({ ts: b.start_ts, title: b.ign_hits > 0 ? `Отсеяно фантомов: ${b.ign_hits}` : "Активное движение", tone: b.ign_hits > 0 ? "flag" : "" });
         }
       }
       episodes.sort((a, b) => b.ts - a.ts);
+      const shown = dvr.epAll ? episodes.slice(0, 200) : episodes.slice(0, 12);
       const epHtml = episodes.length
-        ? `<div class="dvr-episodes">${episodes.slice(0, 80).map((ep) => `<button class="dvr-ep" onclick="openDvrAt(${Number(ep.ts).toFixed(1)})"><time class="num">${clockFull(ep.ts)}</time><span>${esc(ep.title)}</span><span class="badge ${ep.tone || ""}" style="flex:none">Перейти</span></button>`).join("")}</div>`
-        : `<div class="empty">За выбранные сутки эпизодов не зафиксировано</div>`;
+        ? `<div class="dvr-episodes">${shown.map((ep) => `<button class="dvr-ep" onclick="dvrJump(${Number(ep.ts).toFixed(1)}, this)"><i class="${ep.tone || ""}"></i><time class="num">${clockFull(ep.ts).slice(0, 5)}</time><span>${esc(ep.title)}</span>${ico("i-chev-r")}</button>`).join("")}</div>`
+          + (episodes.length > shown.length ? `<button class="btn sm dvr-more" onclick="dvr.epAll=true;renderDvrContent()">Показать все · ${episodes.length}</button>` : "")
+        : `<div class="empty">За эти сутки ничего заметного</div>`;
 
       dayDetailsHtml = `
-        <div class="dvr-daybar" id="dvrDayBar" title="Нажмите или потяните по шкале, чтобы открыть запись за нужное время">
+        <div class="dvr-daybar" id="dvrDayBar" title="Нажмите или проведите по шкале, чтобы открыть запись за нужное время">
+          <div class="dvr-daybar-head"><b>${esc(dvrShortDate(dd.date))}</b><span>проведите пальцем по шкале</span></div>
           <div class="dvr-motion-bars">${bars}</div>
           <div class="dvr-ribbon">${rib}</div>
-          <div class="dvr-hd-line" title="Зелёным выделены интервалы с записью HD 1080p">${hiMarks}</div>
-          <div class="dvr-cur" id="dvrDayCur"></div>
-          <div class="dvr-axis num"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+          <div class="dvr-hd-line">${hiMarks}</div>
+          <div class="dvr-cur" id="dvrDayCur"><time class="num"></time></div>
+          <div class="dvr-axis num"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+          <div class="dvr-legend"><span><i style="background:#1A3A2E"></i>спокойно</span><span><i style="background:#2A4C8C"></i>свои рядом</span><span><i style="background:#F5B23A"></i>внимание</span><span><i style="background:var(--alarm-strong)"></i>тревога</span><span><i style="background:var(--calm);height:4px"></i>HD-запись</span></div>
         </div>
-        <div class="group"><h3>Активность и события за ${esc(dvrShortDate(dd.date))}</h3>${epHtml}</div>`;
+        <div class="group"><h3>Эпизоды · ${esc(dvrShortDate(dd.date).toLowerCase())}</h3>${epHtml}</div>`;
     }
 
     if (playerCard) {
-      host.innerHTML = `<div class="dvr-days">${daysHtml}</div><div class="dvr-store-bar num">${storeLine}</div>${playerCard}<div id="dvrDaySection">${dayDetailsHtml}</div>`;
+      host.innerHTML = `<div class="dvr-days">${daysHtml}</div>${playerCard}<div id="dvrDaySection" class="dvr-wrap">${dayDetailsHtml}</div><div class="dvr-store-bar num">${storeLine}</div>`;
     } else {
       const dBox = host.querySelector(".dvr-days"); if (dBox) dBox.innerHTML = daysHtml;
       const sBox = host.querySelector(".dvr-store-bar"); if (sBox) sBox.innerHTML = storeLine;
       const sec = $("dvrDaySection"); if (sec) sec.innerHTML = dayDetailsHtml;
     }
+    // Выбранный день — в поле зрения ленты дней
+    const on = host.querySelector('.dvr-day-btn[aria-pressed="true"]');
+    if (on) { const box = on.parentElement; const l = on.offsetLeft - 16; if (l < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollTo({ left: Math.max(0, l), behavior: "smooth" }); }
     bindDvrBarDrag();
     syncDvrDayCursor();
+    syncDvrPlayBtn();
   }
   function openClip(id) {
     const c = clips.find((x) => x.id === id);

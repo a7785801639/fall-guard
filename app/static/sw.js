@@ -1,4 +1,4 @@
-const CACHE_NAME = "fallguard-shell-v52";
+const CACHE_NAME = "fallguard-shell-v53";
 const SHELL_ASSETS = [
   "/",
   "/manifest.webmanifest",
